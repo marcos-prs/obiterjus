@@ -19,6 +19,8 @@ import com.obiterjus.presentation.adicionarprocesso.AdicionarProcessoViewModel
 import com.obiterjus.presentation.auditoria.AuditoriaViewModel
 import com.obiterjus.presentation.autenticacao.AutenticacaoViewModel
 import com.obiterjus.presentation.clientes.ClientesViewModel
+import com.obiterjus.presentation.consent.PortaoAceite
+import com.obiterjus.presentation.consent.PortaoAceiteViewModel
 import com.obiterjus.presentation.detalhecliente.DetalheClienteViewModel
 import com.obiterjus.presentation.detalheprocesso.DetalheProcessoViewModel
 import com.obiterjus.presentation.detalhepublicacao.DetalhePublicacaoViewModel
@@ -45,8 +47,15 @@ class MainActivity : ComponentActivity() {
         setContent {
                 val modeloPerfil: PerfilViewModel = koinViewModel()
                 val estadoPerfil by modeloPerfil.estado.collectAsStateWithLifecycle()
+                val modeloPortao: PortaoAceiteViewModel = koinViewModel()
 
                 ObiterJusTheme(tema = estadoPerfil.tema) {
+                  // Portão de aceite (consent-wall nível A): nada do aplicativo
+                  // é composto antes do aceite. O bloco abaixo inteiro só roda
+                  // quando o portão libera — é por isso que ele envolve até a
+                  // criação dos ViewModels, e não apenas a PrincipalScreen: um
+                  // ViewModel criado já começa a carregar acervo e prazos.
+                  PortaoAceite(viewModel = modeloPortao) {
                     val modeloInicio: InicioViewModel = koinViewModel()
                     val publicacoesViewModel: PublicacoesViewModel = koinViewModel()
                     val modeloPrazos: PrazosViewModel = koinViewModel()
@@ -122,6 +131,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     PrincipalScreen(viewModels = viewModels)
+                  }
                 }
         }
     }

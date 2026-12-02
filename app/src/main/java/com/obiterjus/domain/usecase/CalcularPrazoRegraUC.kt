@@ -52,6 +52,7 @@ class CalcularPrazoRegraUC(
                         // aceite do advogado (isConfirmado).
                         confiancaCalculo = ConfiancaCalculo.INCERTO,
                         isConfirmado = false,
+                        versoes = ruleset.versoes,
                     )
                 }
                 // API indisponível → sem sugestão agora; o próximo sync tenta
@@ -99,6 +100,7 @@ class CalcularPrazoRegraUC(
             isConfirmado = false,
             idExternoCalendario = null,
             provedorCalendario = null,
+            versoes = resultado.versoes,
         )
     }
 }

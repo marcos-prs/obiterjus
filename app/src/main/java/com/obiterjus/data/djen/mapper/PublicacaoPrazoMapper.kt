@@ -28,6 +28,9 @@ class PublicacaoPrazoMapper(
             prazoTexto = entity.prazoTexto ?: prazo.textoOriginal,
             prazoDataLimite = entity.prazoDataLimite ?: prazo.dataLimiteEstimada,
             prazoConfianca = prazo.confiancaCalculo.name,
+            prazoInputHash = entity.prazoInputHash ?: prazo.versoes?.inputHash,
+            prazoRulesetVersion = entity.prazoRulesetVersion ?: prazo.versoes?.rulesetVersion,
+            prazoCalendarVersion = entity.prazoCalendarVersion ?: prazo.versoes?.calendarVersion,
         )
     }
 }

@@ -32,7 +32,10 @@ object CalendarioForenseRetrofitFactory {
             .create(CalendarioForenseDataSource::class.java)
     }
 
-    private const val BASE_URL = "https://calendario-forense-br.onrender.com/"
+    // internal: o registro de aceites e confirmações (`v1/aceites`,
+    // `v1/confirmacoes`) fala com a mesma API, pelo
+    // [com.obiterjus.data.consent.ConsentimentoRetrofitFactory].
+    internal const val BASE_URL = "https://calendario-forense-br.onrender.com/"
 
     // O plano free do Render hiberna o serviço; o cold start pode passar de
     // 30s. Timeout curto derrubava a primeira chamada do dia.

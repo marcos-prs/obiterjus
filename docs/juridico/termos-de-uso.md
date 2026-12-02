@@ -1,12 +1,12 @@
-# Termos e Condições de Uso — ObiterJus
+# Termos e Condições de Uso — UbiJus
 
-**Versão 1.0** · Vigente a partir de `{{DATA_VIGENCIA}}` · Aplicável à versão `1.0` do aplicativo
+**Versão 1.1** · Vigente a partir de `{{DATA_VIGENCIA_V12}}` · Aplicável à versão `1.0` do aplicativo
 
 ---
 
 ## Leia isto antes de qualquer coisa
 
-O ObiterJus é uma **ferramenta de apoio ao trabalho do advogado**. Ele lê publicações
+O UbiJus é uma **ferramenta de apoio ao trabalho do advogado**. Ele lê publicações
 já divulgadas em bases públicas do Conselho Nacional de Justiça, organiza-as, sugere
 prazos e rascunha textos.
 
@@ -28,8 +28,8 @@ Para os fins destes Termos:
 
 | Termo | Significado |
 | --- | --- |
-| **Aplicativo** ou **ObiterJus** | O programa de computador para dispositivos Android distribuído sob esse nome, incluindo suas atualizações e os serviços de retaguarda operados pelo Desenvolvedor. |
-| **Desenvolvedor** | **ObiterJus**, aplicativo de titularidade de `{{NOME_TITULAR}}`. |
+| **Aplicativo** ou **UbiJus** | O programa de computador para dispositivos Android distribuído sob esse nome, incluindo suas atualizações e os serviços de retaguarda operados pelo Desenvolvedor. |
+| **Desenvolvedor** | **UbiJus**, aplicativo de titularidade de `{{NOME_TITULAR}}`. |
 | **Usuário** | A pessoa física que instala e utiliza o Aplicativo em nome próprio ou no exercício da advocacia. |
 | **Conta** | O cadastro individual do Usuário, autenticado pelo serviço Firebase Authentication. |
 | **Dispositivo** | O aparelho Android em que o Aplicativo está instalado. |
@@ -358,6 +358,62 @@ continua sendo calculada pela API, e a confiança exibida reflete a declaração
 próprio Usuário. O cadastro manual substitui a sugestão automática e cancela, em
 regime de melhor esforço, o evento de calendário anteriormente criado.
 
+### 8.8. Aceite prévio obrigatório
+
+**8.8.1.** O uso do Aplicativo depende de **aceite expresso**, manifestado em aviso
+bloqueante exibido no primeiro acesso, antes de qualquer tela útil. O aviso informa
+que o prazo exibido é sugestão calculada automaticamente, que o cálculo depende dos
+dados da publicação e do calendário cadastrado, que a ferramenta pode cometer erros e
+que a contagem e o controle dos prazos continuam sendo responsabilidade profissional
+do Usuário.
+
+**8.8.2.** O aviso só pode ser aceito depois de percorrido até o fim, e nenhuma opção
+vem pré-marcada.
+
+**8.8.3.** **A recusa não habilita a ferramenta.** Recusando, o Usuário permanece em
+tela que explica isso e lhe oferece rever o aviso ou encerrar o Aplicativo; nenhuma
+publicação é exibida, nenhum prazo é calculado e nenhum dado de acervo é carregado.
+
+**8.8.4.** O Aplicativo registra **tanto o aceite quanto a recusa**, com: a chave e a
+versão do aviso, a versão destes Termos, o resumo criptográfico (SHA-256) do texto
+exibido, o momento da manifestação, a origem (aviso bloqueante) e o identificador da
+Conta, quando houver. O resumo do texto permite reconstituir exatamente o que foi
+exibido na versão aceita.
+
+**8.8.5.** O aviso volta a bloquear quando seu texto muda de versão, quando o Usuário
+troca de Conta e quando o Usuário pede, no Perfil, para rever os avisos.
+
+### 8.9. Registro da confirmação de cada prazo
+
+**8.9.1.** Confirmar um prazo é ato do Usuário, praticado em diálogo próprio, no qual
+ele declara ter verificado pessoalmente, na fonte oficial, o termo inicial, a forma de
+contagem e o termo final. A declaração não vem pré-marcada e a confirmação não é
+habilitada sem ela.
+
+**8.9.2.** Cada confirmação é registrada, **prazo por prazo**, com: o identificador da
+Conta, o momento do clique, a versão e o resumo criptográfico do texto do diálogo, a
+versão destes Termos, a data de disponibilização da publicação, a quantidade e o
+regime do prazo, a data de vencimento confirmada, a versão da tabela de prazos e do
+calendário usados no cálculo e o resumo da entrada do cálculo.
+
+**8.9.3.** O número do processo **não é registrado**. Ele é transmitido ao servidor
+apenas para que este gere, com chave secreta que não sai do servidor, um resumo
+criptográfico (HMAC-SHA-256) que permite reunir as confirmações de um mesmo processo
+sem guardar o número. O número não é gravado nem registrado em log pelo servidor, e o
+teor do despacho ou da decisão nunca é transmitido. Prazo cadastrado manualmente, que
+não passou pela API de cálculo, é registrado sem as versões do motor e do calendário.
+
+**8.9.4.** O registro é **prova da ciência do Usuário**, não validação da data. A
+confirmação vale no Aplicativo no instante do clique, independentemente de o registro
+ter alcançado o servidor; falha de rede não desfaz a confirmação, e o envio é repetido
+automaticamente até ser concluído.
+
+**8.9.5.** Os registros da confirmação de prazos são mantidos por **2 anos** contados
+de cada confirmação. Os registros de aceite e de recusa do aviso do item 8.8 são
+mantidos enquanto a Conta estiver ativa e por **5 anos** após o seu encerramento ou,
+não havendo encerramento, após o último uso. Esgotados os prazos, os registros são
+eliminados automaticamente.
+
 ---
 
 ## Cláusula 9 — O silêncio do Aplicativo não é informação
@@ -675,7 +731,7 @@ fizer do Aplicativo, do conteúdo que nele inserir e das peças que protocolar.
 ## Cláusula 22 — Proteção de dados
 
 **22.1.** O tratamento de dados pessoais rege-se pela **Política de Privacidade do
-ObiterJus**, que integra estes Termos para todos os efeitos.
+UbiJus**, que integra estes Termos para todos os efeitos.
 
 **22.2.** Quanto aos dados pessoais de clientes, partes e terceiros inseridos ou
 importados pelo Usuário, **o Usuário é o controlador** e o Desenvolvedor atua como
@@ -705,6 +761,12 @@ ao Usuário sempre que possível.
 
 **23.5.** Sobrevivem ao encerramento as cláusulas 17, 18, 21 e 25.
 
+**23.6.** A exclusão prevista no item 23.3 não alcança os registros de ciência dos
+itens 8.8.4 e 8.9.2, que são conservados pelos prazos do item 8.9.5 por constituírem
+prova do cumprimento do dever de informação. Eles não contêm número de processo, nome
+de parte nem teor de publicação, e são eliminados automaticamente ao fim desses
+prazos.
+
 ---
 
 ## Cláusula 24 — Alterações destes Termos e novo aceite
@@ -718,8 +780,9 @@ cálculo de prazos, o tratamento de dados ou o regime de responsabilidade exige
 do uso.
 
 **24.3.** O Aplicativo registra, para cada aceite, a versão aceita, a data e hora, o
-identificador da Conta e a identificação do texto aceito. Esse registro serve como
-prova do consentimento e fica disponível ao Usuário na tela de Perfil.
+identificador da Conta e a identificação do texto aceito, na forma do item 8.8.4.
+Esse registro serve como prova do consentimento e fica disponível ao Usuário na tela
+de Perfil.
 
 **24.4.** A recusa do novo aceite impede o uso das funcionalidades afetadas e faculta
 ao Usuário solicitar a exclusão dos dados na forma da Cláusula 23.
@@ -753,9 +816,9 @@ em caso de reorganização societária, mediante comunicação prévia.
 
 | Assunto | Canal |
 | --- | --- |
-| Suporte, dúvidas e incidentes | `obiterjus@xablauinitiative.com.br` |
-| Proteção de dados e direitos do titular | `obiterjus@xablauinitiative.com.br` |
-| Exclusão de conta e de dados | `obiterjus@xablauinitiative.com.br` |
+| Suporte, dúvidas e incidentes | `contato@ubijus.com.br` |
+| Proteção de dados e direitos do titular | `contato@ubijus.com.br` |
+| Exclusão de conta e de dados | `contato@ubijus.com.br` |
 
 ---
 
@@ -763,7 +826,7 @@ em caso de reorganização societária, mediante comunicação prévia.
 
 Ao aceitar estes Termos, o Usuário declara, de forma específica e destacada, que:
 
-1. compreendeu que o ObiterJus é **ferramenta de apoio sujeita a falhas**, não
+1. compreendeu que o UbiJus é **ferramenta de apoio sujeita a falhas**, não
    substituindo a conferência nos sistemas oficiais;
 2. leu a Cláusula 6 e sabe **quais bases o Aplicativo não consulta**, em especial o
    Domicílio Judicial Eletrônico e os portais de intimação dos tribunais;
@@ -772,7 +835,13 @@ Ao aceitar estes Termos, o Usuário declara, de forma específica e destacada, q
 4. compreendeu a Cláusula 9: **a ausência de informação no Aplicativo não significa a
    inexistência do ato**;
 5. assume a responsabilidade exclusiva pelo controle de prazos, pela revisão dos
-   textos gerados por inteligência artificial e pelos atos processuais que praticar.
+   textos gerados por inteligência artificial e pelos atos processuais que praticar;
+6. leu a Cláusula 8.8 e sabe que **o uso depende do aceite daquele aviso**, que a
+   recusa não habilita a ferramenta e que tanto o aceite quanto a recusa ficam
+   registrados;
+7. leu a Cláusula 8.9 e sabe **o que é registrado a cada confirmação de prazo** e por
+   quanto tempo, inclusive que o número do processo não é guardado, e sim transformado
+   em resumo criptográfico no servidor.
 
 ---
 
@@ -781,3 +850,4 @@ Ao aceitar estes Termos, o Usuário declara, de forma específica e destacada, q
 | Versão | Data | Alterações |
 | --- | --- | --- |
 | 1.0 | `{{DATA_VIGENCIA}}` | Texto inicial. |
+| 1.1 | `{{DATA_VIGENCIA_V12}}` | Acrescenta os itens 8.8 (aceite prévio obrigatório, em aviso bloqueante, com registro do aceite e da recusa) e 8.9 (registro da confirmação de cada prazo: o que é registrado, por 2 anos, e o número do processo transformado em resumo criptográfico com chave secreta no servidor, nunca guardado). Acrescenta o item 23.6, sobre a guarda desses registros, e os itens 6 e 7 da Declaração de ciência. Precisa o item 24.3. |

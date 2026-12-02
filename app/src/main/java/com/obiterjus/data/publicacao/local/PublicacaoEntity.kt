@@ -32,6 +32,10 @@ data class PublicacaoEntity(
     val prazoTexto: String?,
     val prazoDataLimite: LocalDate?,
     val prazoConfianca: String? = null,
+    // Rastro do cálculo na API, para o log de confirmação de prazo.
+    val prazoInputHash: String? = null,
+    val prazoRulesetVersion: String? = null,
+    val prazoCalendarVersion: Int? = null,
     val dataDisponibilizacao: LocalDate?,
     val tribunal: String?,
     val tipoComunicacao: String?,

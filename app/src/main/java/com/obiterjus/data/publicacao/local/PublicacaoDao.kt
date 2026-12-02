@@ -127,7 +127,10 @@ interface PublicacaoDao {
             prazoDiasUteis = :diasUteis,
             prazoTexto = :texto,
             prazoDataLimite = :dataLimite,
-            prazoConfianca = :confianca
+            prazoConfianca = :confianca,
+            prazoInputHash = :inputHash,
+            prazoRulesetVersion = :rulesetVersion,
+            prazoCalendarVersion = :calendarVersion
         WHERE id = :id
         """,
     )
@@ -139,5 +142,8 @@ interface PublicacaoDao {
         texto: String,
         dataLimite: LocalDate,
         confianca: String,
+        inputHash: String? = null,
+        rulesetVersion: String? = null,
+        calendarVersion: Int? = null,
     )
 }

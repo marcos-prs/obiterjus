@@ -1,11 +1,13 @@
 package com.obiterjus.domain.usecase
 
+import com.obiterjus.data.consent.LogConfirmacaoDeTeste
 import com.obiterjus.data.agenda.local.PrazoSugeridoEntity
 import com.obiterjus.data.publicacao.local.PublicacaoDao
 import com.obiterjus.data.publicacao.local.PublicacaoEntity
 import com.obiterjus.domain.model.ConfiancaCalculo
 import com.obiterjus.domain.model.ConfirmacaoPrazoResultado
 import com.obiterjus.domain.model.ProvedorCalendario
+import java.time.Instant
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -174,16 +176,79 @@ class CadastrarPrazoManualUCTest {
         )
     }
 
+    @Test
+    fun `cadastro manual tambem entra no log de confirmacao, com versoes nulas`() = runTest {
+        val publicacaoDao = PublicacaoDaoFake()
+        publicacaoDao.publicacao = publicacaoDeTeste()
+        val log = LogConfirmacaoDeTeste()
+        val uc = criarUC(publicacaoDao = publicacaoDao, log = log)
+
+        uc.invoke(
+            publicacaoId = 7L,
+            quantidade = 15,
+            diasUteis = true,
+            dataLimite = dataLimite,
+            confianca = ConfiancaCalculo.CONFIAVEL,
+            title = "Prazo",
+            description = "Descricao",
+            provedor = ProvedorCalendario.LOCAL,
+        )
+
+        // Cadastrar manualmente confirma o prazo, então também é um clique a
+        // registrar — senão o prazo declarado pelo advogado ficaria de fora da
+        // prova de ciência.
+        log.drenar()
+        val registrado = log.api.confirmacoes.single()
+        assertEquals("0000000-00.0000.0.00.0000", registrado.numeroProcesso)
+        assertEquals("2026-07-20", registrado.dataDisponibilizacao)
+        assertEquals(15, registrado.prazoDias)
+        assertEquals("dias_uteis", registrado.prazoUnidade)
+        assertEquals("2026-08-12", registrado.dataVencimento)
+
+        // Não passou pela API de cálculo: sem rastro de motor e de calendário.
+        assertNull(registrado.inputHash)
+        assertNull(registrado.rulesetVersion)
+        assertNull(registrado.calendarVersion)
+    }
+
+    private fun publicacaoDeTeste() = PublicacaoEntity(
+        id = 7L,
+        hash = "hash-7",
+        numeroProcesso = "0000000-00.0000.0.00.0000",
+        participantesJson = null,
+        prazoQuantidade = null,
+        prazoUnidade = null,
+        prazoDiasUteis = true,
+        prazoTexto = null,
+        prazoDataLimite = null,
+        dataDisponibilizacao = LocalDate.of(2026, 7, 20),
+        tribunal = "TJMG",
+        tipoComunicacao = "Intimacao",
+        nomeOrgao = "1a Vara",
+        idOrgao = null,
+        textoRaw = null,
+        textoLimpo = "Fica a parte intimada.",
+        textoPossuiHtml = false,
+        textoPossuiErroTemplate = false,
+        isSigiloso = false,
+        ativo = true,
+        fonte = "DJEN",
+        capturadoEm = Instant.parse("2026-07-20T12:00:00Z"),
+        atualizadoEm = Instant.parse("2026-07-20T12:00:00Z"),
+    )
+
     private fun criarUC(
         publicacaoDao: PublicacaoDaoFake = PublicacaoDaoFake(),
         prazoSugeridoDao: PrazoSugeridoDaoEmMemoria = PrazoSugeridoDaoEmMemoria(),
         sync: CalendarSyncRepositoryFake = CalendarSyncRepositoryFake(),
+        log: LogConfirmacaoDeTeste = LogConfirmacaoDeTeste(),
     ): CadastrarPrazoManualUC =
         CadastrarPrazoManualUC(
             publicacaoDao = publicacaoDao,
             prazoSugeridoDao = prazoSugeridoDao,
             calendarSyncRepository = sync,
             confirmarPrazoUC = ConfirmarPrazoUC(prazoSugeridoDao, sync),
+            registrarConfirmacaoPrazo = log.uc,
         )
 
     private class PublicacaoDaoFake : PublicacaoDao {
@@ -214,6 +279,9 @@ class CadastrarPrazoManualUCTest {
             texto: String,
             dataLimite: LocalDate,
             confianca: String,
+            inputHash: String?,
+            rulesetVersion: String?,
+            calendarVersion: Int?,
         ) {
             atualizacoesPrazo += AtualizacaoPrazo(
                 id, quantidade, unidade, diasUteis, texto, dataLimite, confianca,
@@ -224,7 +292,13 @@ class CadastrarPrazoManualUCTest {
         override suspend fun upsertAll(publicacoes: List<PublicacaoEntity>) = Unit
         override suspend fun getExistingIds(ids: List<Long>): List<Long> = emptyList()
         override suspend fun getByHashes(hashes: List<String>): List<PublicacaoEntity> = emptyList()
-        override suspend fun getById(id: Long): PublicacaoEntity? = null
+        /**
+         * Devolve a publicação para o log de confirmação ter de onde tirar o
+         * número do processo e a data de disponibilização.
+         */
+        var publicacao: PublicacaoEntity? = null
+
+        override suspend fun getById(id: Long): PublicacaoEntity? = publicacao
         override fun observeById(id: Long): Flow<PublicacaoEntity?> = flowOf(null)
         override suspend fun getByIds(ids: List<Long>): List<PublicacaoEntity> = emptyList()
         override fun observePublicacoes(

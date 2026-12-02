@@ -1,5 +1,6 @@
 package com.obiterjus.data.publicacao.local
 
+import com.obiterjus.core.time.VersoesCalculo
 import com.obiterjus.domain.model.ConfiancaCalculo
 import com.obiterjus.domain.model.Publicacao
 import com.obiterjus.domain.model.PublicacaoPrazo
@@ -245,5 +246,10 @@ private fun PublicacaoEntity.prazo(): PublicacaoPrazo? {
         textoOriginal = texto,
         dataLimiteEstimada = prazoDataLimite,
         confiancaCalculo = confianca,
+        versoes = VersoesCalculo.ouNulo(
+            inputHash = prazoInputHash,
+            rulesetVersion = prazoRulesetVersion,
+            calendarVersion = prazoCalendarVersion,
+        ),
     )
 }

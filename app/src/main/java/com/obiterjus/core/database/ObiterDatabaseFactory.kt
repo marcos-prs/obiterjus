@@ -50,6 +50,7 @@ object ObiterDatabaseFactory {
                 MIGRATION_13_14,
                 MIGRATION_14_15,
                 MIGRATION_15_16,
+                MIGRATION_16_17,
             )
             .build()
     }
@@ -258,6 +259,30 @@ object ObiterDatabaseFactory {
             )
             db.execSQL("CREATE INDEX IF NOT EXISTS index_minutas_numeroProcesso ON minutas(numeroProcesso)")
             db.execSQL("CREATE INDEX IF NOT EXISTS index_minutas_geradoEm ON minutas(geradoEm)")
+        }
+    }
+
+    private val MIGRATION_16_17 = object : Migration(16, 17) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Fila dos registros de ciência que ainda não chegaram à API.
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS registros_consent_pendentes (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    tipo TEXT NOT NULL,
+                    payloadJson TEXT NOT NULL,
+                    criadoEm INTEGER NOT NULL,
+                    tentativas INTEGER NOT NULL DEFAULT 0
+                )
+                """.trimIndent(),
+            )
+
+            // Versões do motor e do calendário que produziram a data exibida.
+            // Vão no log de confirmação: sem elas o registro prova que o
+            // advogado conferiu, mas não o que o motor havia dito.
+            db.execSQL("ALTER TABLE publicacoes ADD COLUMN prazoInputHash TEXT")
+            db.execSQL("ALTER TABLE publicacoes ADD COLUMN prazoRulesetVersion TEXT")
+            db.execSQL("ALTER TABLE publicacoes ADD COLUMN prazoCalendarVersion INTEGER")
         }
     }
 }

@@ -1,18 +1,18 @@
-# Política de Privacidade — ObiterJus
+# Política de Privacidade — UbiJus
 
-**Versão 1.1** · Vigente a partir de `{{DATA_VIGENCIA_V11}}` · Aplicável a partir da versão `0.0002` do aplicativo
+**Versão 1.2** · Vigente a partir de `{{DATA_VIGENCIA_V12}}` · Aplicável a partir da versão `0.0002` do aplicativo
 
 ---
 
 ## 1. Do que trata esta Política
 
-Esta Política descreve como o ObiterJus trata dados pessoais: o que coleta, onde
+Esta Política descreve como o UbiJus trata dados pessoais: o que coleta, onde
 guarda, para quem envia, por quanto tempo mantém e quais direitos podem ser exercidos.
 
 Ela integra os [Termos e Condições de Uso](termos-de-uso.md) e usa os mesmos
 conceitos definidos lá.
 
-Um ponto merece destaque desde já: o ObiterJus trata dados de **duas categorias de
+Um ponto merece destaque desde já: o UbiJus trata dados de **duas categorias de
 pessoas com situações muito diferentes** — o advogado que usa o aplicativo, e as
 partes, clientes e terceiros que aparecem nas publicações e nos processos. Estes
 últimos não têm relação com o aplicativo e não consentiram com nada a ele. A Seção 3
@@ -24,10 +24,10 @@ explica quem responde por cada um.
 
 | Papel | Quem | Contato |
 | --- | --- | --- |
-| **Controlador** dos dados de cadastro, autenticação e funcionamento | **ObiterJus** | `obiterjus@xablauinitiative.com.br` |
-| **Operador** dos dados processuais e de clientes inseridos pelo Usuário | **ObiterJus** | `obiterjus@xablauinitiative.com.br` |
+| **Controlador** dos dados de cadastro, autenticação e funcionamento | **UbiJus** | `contato@ubijus.com.br` |
+| **Operador** dos dados processuais e de clientes inseridos pelo Usuário | **UbiJus** | `contato@ubijus.com.br` |
 | **Controlador** dos dados processuais e de clientes inseridos pelo Usuário | O **advogado usuário** | — |
-| **Encarregado (DPO)** | `{{NOME_TITULAR}}` | `obiterjus@xablauinitiative.com.br` |
+| **Encarregado (DPO)** | `{{NOME_TITULAR}}` | `contato@ubijus.com.br` |
 
 ---
 
@@ -60,7 +60,7 @@ e) comunicar ao advogado, sem demora injustificada, qualquer incidente de segura
 f) eliminar os dados ao fim do tratamento, na forma da Seção 8.
 
 **3.4.** Titular que não seja o advogado usuário — cliente, parte contrária,
-representante — e queira exercer direitos sobre dados que estejam no ObiterJus deve,
+representante — e queira exercer direitos sobre dados que estejam no UbiJus deve,
 em regra, dirigir-se ao **advogado responsável pelo processo**, que é quem detém a
 relação jurídica e o contexto. Pedidos recebidos diretamente pelo Desenvolvedor serão
 encaminhados ao advogado e respondidos no que couber ao operador.
@@ -79,7 +79,8 @@ encaminhados ao advogado e respondidos no que couber ao operador.
 | Escritório, áreas de atuação | Cadastro | Personalizar a experiência |
 | Preferências (tema, notificações, intervalo de busca, modo de busca) | Uso do aplicativo | Funcionamento |
 | Registros de sincronização (data, duração, fonte, resultado, erro) | Execução | Diagnóstico e auditoria, exibidos ao Usuário na tela de Auditoria |
-| Registro de aceite dos Termos (versão, data, identificador) | Aceite | Prova do consentimento e do dever de informação |
+| Registro de aceite ou de recusa do aviso de prazos (chave e versão do aviso, versão dos Termos, resumo criptográfico do texto exibido, momento, origem, identificador da conta) | Manifestação no aviso bloqueante do primeiro acesso | Prova do dever de informação — e, na recusa, prova de que a ferramenta não foi habilitada |
+| Registro de confirmação de prazo (identificador da conta, momento do clique, versão e resumo criptográfico do texto do diálogo, versão dos Termos, data de disponibilização, quantidade e regime do prazo, data de vencimento, versões do motor de cálculo e do calendário, resumo da entrada do cálculo e **resumo criptográfico com chave secreta do número do processo**) | Clique em "Confirmar prazo" | Prova de que o Usuário conferiu pessoalmente aquele prazo antes de confirmá-lo |
 | Token de acesso ao Google Calendar | Autorização do Usuário | Criar eventos de prazo |
 
 ### 4.2. Dados de terceiros (clientes, partes, representantes)
@@ -99,7 +100,7 @@ criminais. O aplicativo não filtra nem classifica esse conteúdo.
 
 ### 4.3. Dados que o aplicativo NÃO coleta
 
-O ObiterJus **não coleta e não usa**:
+O UbiJus **não coleta e não usa**:
 
 a) localização, GPS, rede móvel ou Wi-Fi para fins de posicionamento;
 b) contatos, agenda pessoal, fotos, arquivos além do PDF que o Usuário escolhe enviar;
@@ -109,6 +110,12 @@ e) telemetria de uso, analytics de comportamento ou relatórios automáticos de 
    **não há Firebase Analytics nem Crashlytics** nesta versão;
 f) histórico de navegação ou dados de outros aplicativos;
 g) dados de pagamento — não há cobrança nesta versão.
+
+**4.3.1.** No registro de confirmação de prazos descrito no item 4.1, o aplicativo
+**não grava e não envia** o número do processo em claro, o nome de parte, o teor do
+despacho ou da decisão, nem qualquer texto da publicação. O número do processo é
+transmitido ao servidor só para a geração do resumo criptográfico tratado no item 6.5,
+e o servidor não o grava nem o registra em log.
 
 O aplicativo declara duas permissões Android no próprio manifesto: **internet** e
 **notificações**. As bibliotecas que ele usa acrescentam as permissões técnicas
@@ -131,7 +138,7 @@ a localização ou a dados de outros aplicativos.
 | Integração com Google Calendar | **Consentimento** específico — art. 7º, I |
 | Aviso diário no horário escolhido, sem identificação (item 6.3) | Execução de contrato — art. 7º, V |
 | Pré-checagem no servidor, com OAB e nome do advogado (item 6.3) | **Consentimento** específico e destacado do Usuário — art. 7º, I — revogável a qualquer tempo |
-| Registros de sincronização e de aceite dos Termos | Legítimo interesse em segurança, auditoria e prova do dever de informação — art. 7º, IX; cumprimento de obrigação legal — art. 7º, II |
+| Registros de sincronização, de aceite ou recusa do aviso de prazos e de confirmação de cada prazo | Legítimo interesse em segurança, auditoria e prova do dever de informação — art. 7º, IX; cumprimento de obrigação legal — art. 7º, II |
 | Segurança da aplicação e prevenção a fraude | Legítimo interesse — art. 7º, IX |
 
 **5.1.** O consentimento para sincronização em nuvem, para envio de peças, para o
@@ -224,18 +231,37 @@ correspondente, identificada pelo identificador aleatório da instalação. A pa
 o servidor volta a não guardar nada a respeito do Usuário, e o aviso sem identificação
 continua funcionando.
 
+### 6.5. O número do processo no registro de confirmação de prazos
+
+Cada confirmação de prazo é registrada na **API CalendárioForense**, a mesma que
+calcula a data. O número do processo entra na requisição, mas **não é gravado**: o
+servidor o transforma, na própria chamada, em um **resumo criptográfico com chave
+secreta** (HMAC-SHA-256) e guarda apenas o resumo.
+
+O que isso significa na prática:
+
+- a chave fica **só no servidor** e não é transmitida ao aplicativo nem guardada
+  junto dos registros;
+- **sem a chave, o número não pode ser recuperado** a partir do resumo — não há como
+  reverter o cálculo, e tentar adivinhar número por número não funciona sem ela;
+- o resumo serve para reunir as confirmações de um mesmo processo em auditoria, sem
+  que exista em lugar algum uma lista de processos do Usuário;
+- o aplicativo **não guarda o resumo** devolvido pelo servidor: no aparelho continua
+  havendo apenas o número do processo, no banco local cifrado, como sempre houve;
+- o teor da publicação, do despacho ou da decisão **nunca é enviado** nesse registro.
+
 ---
 
 ## 7. Com quem os dados são compartilhados
 
-O ObiterJus **não vende, não aluga e não cede** dados pessoais. O compartilhamento
+O UbiJus **não vende, não aluga e não cede** dados pessoais. O compartilhamento
 ocorre apenas com os operadores e fontes abaixo, na medida necessária.
 
 | Destinatário | O que recebe | Quando | País |
 | --- | --- | --- | --- |
 | **CNJ — DJEN / API Comunica** | Número e UF da OAB, ou nome do advogado, e intervalo de datas | A cada sincronização | Brasil |
 | **CNJ — DataJud** | Número do processo e sigla do tribunal | Ao sincronizar processos | Brasil |
-| **API CalendárioForense** (Desenvolvedor, hospedada na Render) | Sigla do tribunal, data de disponibilização, prazo, natureza. **Sem identificação de parte, de processo ou de advogado** | A cada cálculo de prazo | Exterior — Estados Unidos |
+| **API CalendárioForense** (Desenvolvedor, hospedada na Render) | No cálculo: sigla do tribunal, data de disponibilização, prazo, natureza — **sem identificação de parte, de processo ou de advogado**. No registro de ciência (itens 4.1 e 6.5): identificador da conta, momento, versões e resumos criptográficos, data de disponibilização, prazo e vencimento, e o número do processo **apenas para a geração do resumo com chave secreta, sem ser gravado** | A cada cálculo de prazo; e a cada aceite, recusa ou confirmação de prazo | Exterior — Estados Unidos |
 | **API Obiter-Minuta** (Desenvolvedor, hospedada na Oracle Cloud) | PDF da peça, texto integral extraído, número do processo e vara quando informados, token de autenticação | Somente a cada envio deliberado pelo Usuário | `{{REGIAO_OBITER_MINUTA}}` |
 | **Google — Gemini API** (provedor de IA contratado pela API Obiter-Minuta) | Texto da peça, para extração e geração do rascunho | No processamento do envio | Exterior — infraestrutura global do Google (Estados Unidos) |
 | **API Obiter-Push** (Desenvolvedor, hospedada na Oracle Cloud) | Identificador aleatório da instalação, número e UF da OAB, nome do advogado, horário e fuso, modo de busca e o maior identificador de publicação já visto pelo aparelho | Somente com a pré-checagem ativada (item 6.3), a cada abertura do aplicativo | `{{REGIAO_OBITER_PUSH}}` |
@@ -274,10 +300,16 @@ integração de calendário exige autorização na conta Google; o envio da OAB 
 | Dados no Firestore | Enquanto a conta existir e a sincronização estiver ativa; apagados na hora na exclusão feita no aplicativo, ou em até 15 dias no pedido por escrito |
 | Dados de cadastro e de autenticação | Enquanto a conta existir; registros de acesso mantidos pelo prazo legal aplicável |
 | Registro da pré-checagem na API Obiter-Push | Enquanto a opção estiver ativa; apagado quando o Usuário a desliga, desliga a sincronização automática ou exclui a conta |
-| Registro de aceite dos Termos | Mantido enquanto puder ser exigido como prova do dever de informação, ainda que a conta seja excluída |
+| Registro de aceite ou de recusa do aviso de prazos | Enquanto a conta estiver ativa e por **5 anos** após o seu encerramento ou, não havendo encerramento, após o último uso |
+| Registro de confirmação de prazo | **2 anos** contados de cada confirmação |
 
 **8.1.** Desativar a sincronização interrompe novos envios, mas **não apaga** o que já
 foi replicado. Para apagar o que está na nuvem, exclua a conta na forma do item 10.3.
+
+**8.2.** Os prazos dos dois registros de ciência são cumpridos por **expurgo
+automático e agendado** no servidor: esgotado o prazo, o registro é eliminado sem
+depender de pedido. É por isso que o pedido de eliminação da Seção 10 pode ser
+atendido quanto a eles — a eliminação existe e é rotina, não apenas uma promessa.
 
 ---
 
@@ -296,6 +328,9 @@ Medidas adotadas:
 - limpeza integral dos dados locais na saída da conta e na troca de titular no aparelho;
 - bloqueio de envio de peça vinculada a processo cadastrado como sigiloso;
 - filtragem de publicações sigilosas antes da sincronização em nuvem;
+- número do processo transformado em resumo criptográfico com chave secreta no
+  servidor, que não o grava em claro nem em log (item 6.5);
+- expurgo automático e agendado dos registros de ciência ao fim dos prazos da Seção 8;
 - código ofuscado e minificado na versão de distribuição.
 
 **9.1.** Nenhuma medida elimina o risco. Não há sistema absolutamente seguro. O
@@ -324,7 +359,7 @@ g) informação sobre com quem os dados foram compartilhados;
 h) informação sobre a possibilidade de não consentir e as consequências da recusa;
 i) revogação do consentimento.
 
-**10.1. Como exercer.** Pelo e-mail `obiterjus@xablauinitiative.com.br`. A resposta é dada em
+**10.1. Como exercer.** Pelo e-mail `contato@ubijus.com.br`. A resposta é dada em
 até **15 dias**. Pode ser necessário confirmar a identidade do requerente antes do
 atendimento.
 
@@ -340,8 +375,8 @@ a) **No aplicativo**, em *Perfil* → menu da conta → *Excluir conta*. A elimi
    aparelho e a própria conta de acesso. Exige a senha, para que não baste ter o
    aparelho destravado em mãos.
 
-b) **Por escrito**, pelo e-mail `obiterjus@xablauinitiative.com.br` ou pela página
-   `https://obiterjus.duckdns.org/exclusao-de-conta`, quando o Usuário não tiver mais
+b) **Por escrito**, pelo e-mail `contato@ubijus.com.br` ou pela página
+   `https://ubijus.com.br/exclusao-de-conta`, quando o Usuário não tiver mais
    acesso ao aplicativo. A eliminação dos dados na nuvem se dá em até **15 dias**, e
    pode ser necessário confirmar a identidade do requerente.
 
@@ -350,9 +385,17 @@ Seção 8.
 
 **10.4. Limites.** Alguns dados não podem ser eliminados a pedido: os necessários ao
 cumprimento de obrigação legal, ao exercício regular de direitos em processo, e os
-registros de aceite dos Termos, mantidos como prova.
+registros de ciência — aceite, recusa e confirmação de prazo —, mantidos como prova
+do dever de informação pelos prazos da Seção 8.
 
-**10.5. Reclamação.** O titular pode reclamar à Autoridade Nacional de Proteção de
+**10.5. Eliminação dos registros de ciência.** Esgotados os prazos da Seção 8, esses
+registros são eliminados automaticamente pelo expurgo agendado no servidor (item
+8.2); o pedido de eliminação, portanto, **pode ser atendido** — o que não é possível é
+antecipá-lo enquanto corre o prazo de guarda. Eles não contêm número de processo em
+claro, nome de parte nem teor de publicação: o número do processo só existe ali como
+resumo criptográfico irreversível sem a chave do servidor (item 6.5).
+
+**10.6. Reclamação.** O titular pode reclamar à Autoridade Nacional de Proteção de
 Dados (ANPD).
 
 ---
@@ -400,10 +443,10 @@ Perfil do aplicativo.
 
 | Assunto | Canal |
 | --- | --- |
-| Encarregado pelo tratamento de dados (DPO) | `{{NOME_TITULAR}}` — `obiterjus@xablauinitiative.com.br` |
-| Exercício de direitos do titular | `obiterjus@xablauinitiative.com.br` |
-| Exclusão de conta e de dados | `obiterjus@xablauinitiative.com.br` |
-| Incidentes de segurança | `obiterjus@xablauinitiative.com.br` |
+| Encarregado pelo tratamento de dados (DPO) | `{{NOME_TITULAR}}` — `contato@ubijus.com.br` |
+| Exercício de direitos do titular | `contato@ubijus.com.br` |
+| Exclusão de conta e de dados | `contato@ubijus.com.br` |
+| Incidentes de segurança | `contato@ubijus.com.br` |
 
 ---
 
@@ -412,4 +455,5 @@ Perfil do aplicativo.
 | Versão | Data | Alterações |
 | --- | --- | --- |
 | 1.0 | `{{DATA_VIGENCIA}}` | Texto inicial. |
+| 1.2 | `{{DATA_VIGENCIA_V12}}` | Descreve os dois registros de ciência exigidos pelos Termos v1.1: o aceite ou a recusa do aviso bloqueante do primeiro acesso e a confirmação de cada prazo. Acrescenta o item 6.5 — o número do processo é transformado em resumo criptográfico com chave secreta no servidor, que não o grava e do qual ele não pode ser recuperado sem a chave —, o item 4.3.1, o item 8.2 e o item 10.5 (expurgo automático, que torna o pedido de eliminação atendível). Precisa as tabelas dos itens 4.1, 5, 7 e 8 e as medidas da Seção 9. |
 | 1.1 | `{{DATA_VIGENCIA_V11}}` | Descreve o aviso diário por push (item 6.3): o caminho sem identificação, que é o padrão, e a pré-checagem no servidor, opcional e desativada de origem, em que a API Obiter-Push passa a receber OAB, UF e nome do advogado e a consultar o DJEN em nome do Usuário. Acrescenta a API Obiter-Push e o Firebase Cloud Messaging à tabela do item 7, a base legal do item 5 e o prazo de retenção do item 8. Precisa as permissões Android no item 4.3. |

@@ -13,9 +13,11 @@ import com.obiterjus.domain.model.PrazoAgendaItem
 import com.obiterjus.domain.model.ProvedorCalendario
 import com.obiterjus.domain.model.Publicacao
 import com.obiterjus.domain.model.PublicacaoPrazo
+import com.obiterjus.domain.repository.AuthRepository
 import com.obiterjus.domain.usecase.ConfirmarPrazoUC
 import com.obiterjus.domain.usecase.MarcarPrazoCumpridoUC
 import com.obiterjus.domain.usecase.ObservarAgendaPrazos
+import com.obiterjus.domain.usecase.RegistrarConfirmacaoPrazoUC
 import java.time.Clock
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -31,6 +34,8 @@ class PrazosViewModel internal constructor(
     observarAgendaPrazos: ObservarAgendaPrazos,
     private val confirmarPrazoUC: ConfirmarPrazoUC,
     private val marcarPrazoCumpridoUC: MarcarPrazoCumpridoUC,
+    private val registrarConfirmacaoPrazo: RegistrarConfirmacaoPrazoUC,
+    private val authRepository: AuthRepository,
     private val clock: Clock,
     private val textos: TextosPrazos,
 ) : ViewModel() {
@@ -39,11 +44,15 @@ class PrazosViewModel internal constructor(
         observarAgendaPrazos: ObservarAgendaPrazos,
         confirmarPrazoUC: ConfirmarPrazoUC,
         marcarPrazoCumpridoUC: MarcarPrazoCumpridoUC,
+        registrarConfirmacaoPrazo: RegistrarConfirmacaoPrazoUC,
+        authRepository: AuthRepository,
         clock: Clock,
     ) : this(
         observarAgendaPrazos = observarAgendaPrazos,
         confirmarPrazoUC = confirmarPrazoUC,
         marcarPrazoCumpridoUC = marcarPrazoCumpridoUC,
+        registrarConfirmacaoPrazo = registrarConfirmacaoPrazo,
+        authRepository = authRepository,
         clock = clock,
         textos = ContextTextosPrazos(context),
     )
@@ -157,6 +166,23 @@ class PrazosViewModel internal constructor(
 
             confirmandoPrazoId.value = null
             resultadoConfirmacao.value = result.getOrNull() ?: ConfirmacaoPrazoResultado.Falha
+
+            // Log de confirmação: liga ESTE prazo à conferência pessoal do
+            // usuário. Vem depois de o resultado já estar na tela, e só quando
+            // a confirmação deu certo — registrar conferência de um prazo que
+            // não entrou na agenda seria registrar o que não aconteceu. Não
+            // lança e não espera rede; é fila local, drenada por worker.
+            if (result.isSuccess) {
+                registrarConfirmacaoPrazo(
+                    publicacao = pub,
+                    prazo = prazo,
+                    uid = runCatching {
+                        authRepository.currentUser.first()
+                            ?.takeIf { !it.isAnonymous }
+                            ?.uid
+                    }.getOrNull(),
+                )
+            }
         }
     }
 

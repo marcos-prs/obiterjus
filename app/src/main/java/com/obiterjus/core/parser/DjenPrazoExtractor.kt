@@ -53,6 +53,7 @@ class DjenPrazoExtractor(
             textoOriginal = match.value.trim(),
             dataLimiteEstimada = resultado?.data,
             confiancaCalculo = resultado?.toConfianca() ?: ConfiancaCalculo.PENDENTE,
+            versoes = resultado?.versoes,
         )
     }
 

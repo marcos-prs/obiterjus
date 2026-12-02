@@ -911,4 +911,34 @@
     <string name="minuta_stage_default">Processando</string>
     <string name="minuta_erro_ok">OK</string>
     <string name="minuta_erro_entrar">Entrar</string>
+
+    <!-- ================================================================
+         Portão de aceite (consent-wall nível A, chave portao.geral, v1).
+
+         TEXTO VERSIONADO: o hash SHA-256 do que é exibido vai no registro do
+         aceite. Mudar qualquer caractere daqui exige incrementar a versão em
+         AvisoConsentimento.PORTAO_GERAL — AvisoConsentimentoTest falha se não.
+         ================================================================ -->
+    <string name="portao_geral_titulo">Confira antes de confirmar</string>
+    <string name="portao_geral_texto">O prazo exibido é uma sugestão calculada automaticamente pela ferramenta. Ele serve de apoio e não substitui a sua conferência.\n\nO cálculo depende dos dados da publicação e do calendário cadastrado, que pode não incluir feriados locais, suspensões de expediente, indisponibilidades de sistema ou regras específicas do seu processo.\n\nAo usar a ferramenta, você declara estar ciente de que ela pode cometer erros e de que a contagem e o controle dos prazos continuam sendo sua responsabilidade profissional.\n\nClique em \"Confirmar prazo\" somente depois de conferir pessoalmente o termo inicial, a forma de contagem e o termo final.</string>
+    <string name="portao_geral_rolar">Role até o fim para continuar</string>
+    <string name="portao_geral_discordo">Discordo</string>
+    <string name="portao_geral_concordo">Concordo</string>
+    <string name="portao_geral_ler_termos">Ler os Termos de Uso</string>
+    <string name="portao_geral_ler_politica">Ler a Política de Privacidade</string>
+    <string name="portao_recusa_titulo">A ferramenta não foi habilitada</string>
+    <string name="portao_recusa_texto">Você não concordou com o aviso, e sem esse aceite o UbiJus não calcula nem exibe prazos. Sua recusa ficou registrada.\n\nVocê pode rever o aviso e decidir de novo quando quiser.</string>
+    <string name="portao_recusa_rever">Rever o aviso</string>
+    <string name="portao_recusa_sair">Sair do aplicativo</string>
+
+    <!-- ================================================================
+         Aviso do popup de confirmação de prazo (chave acao.prazo.confirmar,
+         v1). Mesmo regime de versionamento do portão: o hash deste texto vai
+         em cada POST /v1/confirmacoes, e é ele que diz o que o advogado leu
+         antes de confirmar. A data e a confiança do prazo são exibidas à
+         parte, por serem variáveis, e ficam fora do hash.
+         ================================================================ -->
+    <string name="prazo_confirmar_aviso_titulo">Confirmar este prazo na agenda</string>
+    <string name="prazo_confirmar_aviso_texto">Confirmar registra o prazo na sua agenda. Não valida a data. O aplicativo não aplicou prazo em dobro nem verificou suspensões, portarias locais ou prorrogações deferidas no seu caso.\n\nConfirme somente depois de conferir pessoalmente, na fonte oficial, o termo inicial, a forma de contagem e o termo final.</string>
+    <string name="prazo_confirmar_aviso_declaracao">Confirmo que verifiquei esta data na fonte oficial.</string>
 </resources>

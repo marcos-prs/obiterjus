@@ -32,6 +32,11 @@ data class RespostaPrazo(
     val prazo: Int? = null,
     val unidade: String? = null,
     val avisos: List<String> = emptyList(),
+    // Rastro do cálculo, para o log de confirmação de prazo. Nulos enquanto a
+    // API não os devolver — o app nunca os inventa.
+    @SerialName("input_hash") val inputHash: String? = null,
+    @SerialName("ruleset_version") val rulesetVersion: String? = null,
+    @SerialName("calendar_version") val calendarVersion: Int? = null,
 )
 
 /**

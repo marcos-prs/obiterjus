@@ -11,7 +11,13 @@ import com.obiterjus.domain.repository.CalendarSyncRepository
 import com.obiterjus.domain.repository.PublicacoesRepository
 import com.obiterjus.domain.usecase.ConfirmarPrazoUC
 import com.obiterjus.domain.usecase.MarcarPrazoCumpridoUC
+import com.obiterjus.data.consent.FakeAgendadorRegistroConsent
+import com.obiterjus.data.consent.FakeAuthRepositoryConsent
+import com.obiterjus.data.consent.FakeConsentimentoDataSource
+import com.obiterjus.data.consent.FakeRegistroConsentPendenteDao
+import com.obiterjus.data.consent.RegistroConsentRepository
 import com.obiterjus.domain.usecase.ObservarAgendaPrazos
+import com.obiterjus.domain.usecase.RegistrarConfirmacaoPrazoUC
 import com.obiterjus.domain.repository.FakeClientesRepository
 import com.obiterjus.domain.usecase.ObservarClientesPorProcesso
 import java.time.Clock
@@ -71,6 +77,20 @@ class AgendaPrazosViewModelTest {
             marcarPrazoCumpridoUC = MarcarPrazoCumpridoUC(
                 prazoSugeridoDao = prazoSugeridoDao,
             ),
+            // O log de confirmação não participa da leitura da agenda; entra
+            // aqui só porque o ViewModel o exige para o caminho do clique.
+            registrarConfirmacaoPrazo = RegistrarConfirmacaoPrazoUC(
+                registroConsent = RegistroConsentRepository(
+                    dao = FakeRegistroConsentPendenteDao(),
+                    api = FakeConsentimentoDataSource(),
+                    appToken = "token-de-teste",
+                    agendador = FakeAgendadorRegistroConsent(),
+                    uidAtual = { null },
+                ),
+                popupHash = "hash-do-popup",
+                appVersao = "1.2.0",
+            ),
+            authRepository = FakeAuthRepositoryConsent(),
             clock = Clock.fixed(
                 Instant.parse("2026-04-30T12:00:00Z"),
                 ZoneOffset.UTC,
