@@ -88,10 +88,10 @@ independentes.
 
 > ### Antes de começar
 >
-> O ObiterJus organiza publicações do DJEN, sugere prazos e rascunha textos. Ele
+> O UbiJus organiza publicações do DJEN, sugere prazos e rascunha textos. Ele
 > ajuda — mas erra. Marque cada item para confirmar que entendeu:
 >
-> - [ ] **Não é o sistema do tribunal.** O ObiterJus não substitui o Domicílio
+> - [ ] **Não é o sistema do tribunal.** O UbiJus não substitui o Domicílio
 >   Judicial Eletrônico, o PJe, o e-SAJ, o eproc nem a consulta aos autos.
 > - [ ] **Os prazos são sugestões.** A data exibida pode estar errada. Conferir na
 >   fonte oficial continua sendo meu dever.
@@ -107,7 +107,7 @@ independentes.
 > **[Não aceito]** **[Aceito e quero continuar]**
 
 *Recusar encerra o aplicativo com a mensagem: "Sem o aceite não é possível usar o
-ObiterJus. Você pode reabrir o aplicativo quando quiser."*
+UbiJus. Você pode reabrir o aplicativo quando quiser."*
 
 ---
 
@@ -344,7 +344,7 @@ justificado aqui*
 >
 > Ao cadastrar cliente, parte ou representante, você trata dados pessoais de alguém
 > que não é usuário deste aplicativo. Nessa relação **você é o controlador** e o
-> ObiterJus é o operador: ele guarda e processa conforme as suas escolhas.
+> UbiJus é o operador: ele guarda e processa conforme as suas escolhas.
 >
 > A qualificação por extenso é montada mecanicamente com os campos preenchidos e
 > **omite em silêncio** o que estiver em branco. Releia antes de colar numa peça.
@@ -396,7 +396,7 @@ Opt-in no mesmo Perfil, **desligado de origem**. O texto do próprio toggle é o
 não há modal, porque a decisão é tomada ali e não há como o usuário ligá-la sem ler o
 que está escrito abaixo do rótulo:
 
-> Autoriza o ObiterJus a consultar o Diário pela sua OAB no servidor, para só acordar o
+> Autoriza o UbiJus a consultar o Diário pela sua OAB no servidor, para só acordar o
 > aparelho quando houver algo novo. O servidor passa a guardar sua OAB e seu nome, e a
 > saber em que dias você tem publicação; na consulta ele lê o mesmo que o Diário mostra
 > a qualquer pesquisa, e não guarda nenhuma publicação. Desligado, o aparelho é acordado
@@ -576,7 +576,7 @@ a confirmação.
 > texto — sujeito à mesma falibilidade da detecção automática.
 >
 > Depois de compartilhado, o conteúdo está no aplicativo de destino e fora do controle
-> do ObiterJus.
+> do UbiJus.
 >
 > - [ ] Confirmo que posso compartilhar este conteúdo com o destinatário escolhido.
 >

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ObiterJus</string>
+    <string name="app_name">UbiJus</string>
     <string name="aba_monitoramento">Monitoramento</string>
     <string name="aba_publicacoes">Publicações</string>
     <string name="aba_agenda">Agenda</string>
@@ -215,7 +215,7 @@
     <string name="autenticacao_google_title">Acesso com Google</string>
     <string name="autenticacao_action_login_google">Entrar com Google</string>
     <string name="autenticacao_google_divisor">ou</string>
-    <string name="autenticacao_google_hint">A conta Google serve para entrar e para criar conta: na primeira vez, o ObiterJus cria o acesso com o e-mail escolhido. Ao continuar com o Google você aceita os Termos de Uso e a Política de Privacidade.</string>
+    <string name="autenticacao_google_hint">A conta Google serve para entrar e para criar conta: na primeira vez, o UbiJus cria o acesso com o e-mail escolhido. Ao continuar com o Google você aceita os Termos de Uso e a Política de Privacidade.</string>
     <string name="autenticacao_action_signup_google">Continuar com Google</string>
     <string name="autenticacao_google_cadastro_hint">Com o Google você não define senha. Aceite os Termos e a Política acima para seguir por aqui; OAB e preferências vêm nas próximas etapas.</string>
     <string name="autenticacao_google_conta_rotulo">Acesso pelo Google</string>
@@ -245,7 +245,7 @@
     <string name="autenticacao_label_nome">Nome completo</string>
     <string name="autenticacao_label_confirm_password">Confirmar senha</string>
     <string name="autenticacao_toggle_termos">Aceito os Termos de Uso</string>
-    <string name="autenticacao_toggle_termos_sub">Obrigatório para criar uma conta ObiterJus.</string>
+    <string name="autenticacao_toggle_termos_sub">Obrigatório para criar uma conta UbiJus.</string>
     <string name="autenticacao_toggle_privacidade">Aceito a Política de Privacidade</string>
     <string name="autenticacao_toggle_privacidade_sub">Obrigatório para processar dados de monitoramento.</string>
     <string name="autenticacao_action_continue">Continuar</string>
@@ -325,8 +325,8 @@
     <string name="notification_channel_publicacoes">Publicações</string>
     <string name="notification_publicacoes_title">Novas publicações encontradas</string>
     <plurals name="notification_publicacoes_body">
-        <item quantity="one">%1$d nova publicação foi salva no ObiterJus.</item>
-        <item quantity="other">%1$d novas publicações foram salvas no ObiterJus.</item>
+        <item quantity="one">%1$d nova publicação foi salva no UbiJus.</item>
+        <item quantity="other">%1$d novas publicações foram salvas no UbiJus.</item>
     </plurals>
 
     <!-- Canal: publicação com prazo -->
@@ -365,7 +365,7 @@
 
     <!-- Exportação -->
     <string name="monitoramento_botao_exportar">Exportar Relatório</string>
-    <string name="monitoramento_exportar_escolher_app">Compartilhar Relatório ObiterJus</string>
+    <string name="monitoramento_exportar_escolher_app">Compartilhar Relatório UbiJus</string>
 
     <!-- Saudações -->
     <string name="saudacao_bom_dia">Bom dia</string>
@@ -549,7 +549,7 @@
     <string name="perfil_nuvem_autorizar">Guardar meus dados na nuvem</string>
     <string name="perfil_nuvem_autorizar_descricao">Envia processos, publicações, clientes, prazos e minutas para a sua conta. O inteiro teor das publicações sai do aparelho; o que corre em segredo de justiça nunca é enviado.</string>
     <string name="perfil_push_pre_checagem">Avisar só quando houver publicação</string>
-    <string name="perfil_push_pre_checagem_descricao">Autoriza o ObiterJus a consultar o Diário pela sua OAB no servidor, para só acordar o aparelho quando houver algo novo. O servidor passa a guardar sua OAB e seu nome, e a saber em que dias você tem publicação; na consulta ele lê o mesmo que o Diário mostra a qualquer pesquisa, e não guarda nenhuma publicação. Desligado, o aparelho é acordado todo dia no horário e a busca acontece só aqui.</string>
+    <string name="perfil_push_pre_checagem_descricao">Autoriza o UbiJus a consultar o Diário pela sua OAB no servidor, para só acordar o aparelho quando houver algo novo. O servidor passa a guardar sua OAB e seu nome, e a saber em que dias você tem publicação; na consulta ele lê o mesmo que o Diário mostra a qualquer pesquisa, e não guarda nenhuma publicação. Desligado, o aparelho é acordado todo dia no horário e a busca acontece só aqui.</string>
     <string name="perfil_sincronizacao_descricao">Sincronização automática diária às 7h. Toque para sincronizar agora.</string>
     <string name="perfil_sync_sucesso">Publicações sincronizadas: %1$d processo(s) e %2$d publicação(ões).</string>
     <string name="perfil_sync_falha">Não foi possível sincronizar publicações agora.</string>
@@ -721,8 +721,8 @@
     <string name="excluir_processo_falha">Não foi possível remover o processo.</string>
 
     <!-- Documentos jurídicos -->
-    <string name="url_termos_uso">https://obiterjus.web.app/termos</string>
-    <string name="url_politica_privacidade">https://obiterjus.web.app/privacidade</string>
+    <string name="url_termos_uso">https://ubijus.com.br/termos</string>
+    <string name="url_politica_privacidade">https://ubijus.com.br/privacidade</string>
     <string name="autenticacao_ler_termos">Ler os Termos de Uso</string>
     <string name="autenticacao_ler_privacidade">Ler a Política de Privacidade</string>
     <string name="perfil_grupo_documentos">Documentos</string>
@@ -731,7 +731,7 @@
     <string name="acao_abrir">Abrir</string>
 
     <!-- Exclusão de conta -->
-    <string name="url_exclusao_conta">https://obiterjus.web.app/exclusao-de-conta</string>
+    <string name="url_exclusao_conta">https://ubijus.com.br/exclusao-de-conta</string>
     <string name="excluir_conta_titulo">excluir conta</string>
     <string name="excluir_conta_menu">Excluir conta</string>
     <string name="excluir_conta_aviso">A exclusão é definitiva e imediata. Não há lixeira: depois de confirmada, nem o Desenvolvedor consegue recuperar o que foi apagado.</string>

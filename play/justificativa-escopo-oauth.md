@@ -26,7 +26,7 @@ uso de `calendarList`. O corpo do evento criado tem quatro campos: `summary`,
 
 ## Justificativa (português)
 
-> O ObiterJus é um aplicativo de apoio ao trabalho do advogado. Ele monitora as
+> O UbiJus é um aplicativo de apoio ao trabalho do advogado. Ele monitora as
 > publicações oficiais do Diário de Justiça Eletrônico Nacional (DJEN) e do DataJud,
 > bases públicas do Conselho Nacional de Justiça, e calcula as datas-limite processuais
 > decorrentes dessas publicações.
@@ -57,7 +57,7 @@ uso de `calendarList`. O corpo do evento criado tem quatro campos: `summary`,
 
 Submeter em inglês tende a ser mais rápido na revisão.
 
-> ObiterJus is a productivity app for Brazilian lawyers. It monitors official court
+> UbiJus is a productivity app for Brazilian lawyers. It monitors official court
 > publications from DJEN and DataJud — public databases maintained by the Brazilian
 > National Council of Justice — and computes the resulting procedural filing deadlines.
 >

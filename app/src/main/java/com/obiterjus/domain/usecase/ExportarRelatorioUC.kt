@@ -28,7 +28,7 @@ class ExportarRelatorioUC(
     }
 
     private fun gerarTexto(publicacoes: List<Publicacao>): String = buildString {
-        appendLine("=== RELATÓRIO ObiterJus ===")
+        appendLine("=== RELATÓRIO UbiJus ===")
         appendLine("Gerado em: ${FormatadorData.formatarDataHora(java.time.Instant.now())}")
         appendLine("Total de publicações: ${publicacoes.size}")
         appendLine()

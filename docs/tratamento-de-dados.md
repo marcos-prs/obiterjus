@@ -1,4 +1,4 @@
-# Registro de tratamento de dados — ObiterJus
+# Registro de tratamento de dados — UbiJus
 
 Documento de trabalho exigido pelo art. 37 da LGPD. Descreve o que o app coleta,
 onde guarda e para quem envia. Atualizar junto com qualquer mudança que altere o

@@ -330,6 +330,6 @@ class MinutaViewModel(
         const val MSG_PDF_GRANDE =
             "O PDF passa de 20 MB. Reduza o arquivo ou envie apenas a peça a ser respondida."
         const val MSG_SEM_SESSAO =
-            "A minuta é gerada no servidor do ObiterJus e precisa de uma conta. Entre para continuar."
+            "A minuta é gerada no servidor do UbiJus e precisa de uma conta. Entre para continuar."
     }
 }
