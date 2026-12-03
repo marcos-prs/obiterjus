@@ -21,6 +21,20 @@ val pushAppKey = providers.gradleProperty("PUSH_APP_KEY")
     .get()
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")
+// Segredo compartilhado do registro de ciência na API CalendárioForense
+// (`POST /v1/aceites`, `POST /v1/confirmacoes`). Identifica o app, não o
+// usuário: vai dentro do APK e é extraível, e serve para cortar abuso casual
+// do endpoint — não é autenticação. Próprio deste serviço, nunca o do push:
+// serviço diferente, chave diferente.
+//
+// Vazia numa build sem a propriedade: a fila de registros acumula em vez de
+// perder o aceite, e nada é enviado até a chave existir.
+val calendarioForenseAppToken = providers.gradleProperty("CALENDARIO_FORENSE_APP_TOKEN")
+    .orElse("")
+    .get()
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+
 val releaseStoreFile = providers.gradleProperty("RELEASE_STORE_FILE").orNull
     ?.let(::file)
     ?.takeIf { it.exists() }
@@ -59,6 +73,11 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DATAJUD_API_KEY", "\"$dataJudApiKey\"")
         buildConfigField("String", "PUSH_APP_KEY", "\"$pushAppKey\"")
+        buildConfigField(
+            "String",
+            "CALENDARIO_FORENSE_APP_TOKEN",
+            "\"$calendarioForenseAppToken\"",
+        )
     }
 
     buildTypes {

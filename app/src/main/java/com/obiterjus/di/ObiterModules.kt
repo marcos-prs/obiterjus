@@ -123,6 +123,21 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.workmanager.dsl.worker
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
+import com.obiterjus.core.consent.AceiteRepository
+import com.obiterjus.core.consent.AvisoConsentimento
+import com.obiterjus.core.consent.DataStoreAceiteRepository
+import com.obiterjus.core.consent.TextoAviso
+import com.obiterjus.data.consent.AceiteFirestoreSync
+import com.obiterjus.data.consent.AgendadorRegistroConsent
+import com.obiterjus.data.consent.ConsentimentoDataSource
+import com.obiterjus.data.consent.ConsentimentoRetrofitFactory
+import com.obiterjus.data.consent.FirestoreAceiteSync
+import com.obiterjus.data.consent.RegistroConsentRepository
+import com.obiterjus.data.consent.worker.AgendadorRegistroConsentWorkManager
+import com.obiterjus.domain.usecase.RegistrarAceiteUC
+import com.obiterjus.domain.usecase.RegistrarConfirmacaoPrazoUC
+import com.obiterjus.presentation.consent.PortaoAceiteViewModel
+import kotlinx.coroutines.flow.first
 import org.koin.dsl.bind
 import org.koin.dsl.module
 import java.time.Clock
@@ -140,6 +155,7 @@ private val coreModule = module {
     single { get<ObiterDatabase>().prazoSugeridoDao() }
     single { get<ObiterDatabase>().clienteDao() }
     single { get<ObiterDatabase>().minutaDao() }
+    single { get<ObiterDatabase>().registroConsentPendenteDao() }
     single { PublicacaoNotificationHelper(androidContext()) }
 
     // Prazos — API CalendárioForense é a única fonte de cálculo
@@ -193,6 +209,48 @@ private val dataModule = module {
 
     single<OutlookCalendarDataSource> { CalendarRetrofitFactory.createOutlookApi() }
     single<SessaoLocalRepository> { DataStoreSessaoLocalRepository(androidContext(), get()) }
+
+    // ---- Registro de ciência (portão de aceite e log de confirmação) ----
+    // Três pontas, nesta ordem de importância: DataStore governa a interface,
+    // Firestore e API são réplicas de prova. Ver docs/juridico/consent-wall.md.
+    single<AceiteRepository> { DataStoreAceiteRepository(androidContext()) }
+    single<AceiteFirestoreSync> { FirestoreAceiteSync() }
+    single<ConsentimentoDataSource> { ConsentimentoRetrofitFactory.createApi() }
+    single<AgendadorRegistroConsent> { AgendadorRegistroConsentWorkManager(androidContext()) }
+    single {
+        val auth = get<AuthRepository>()
+        RegistroConsentRepository(
+            dao = get(),
+            api = get(),
+            appToken = BuildConfig.CALENDARIO_FORENSE_APP_TOKEN,
+            agendador = get(),
+            // Resolvido no envio, não no clique: o clique não espera login.
+            uidAtual = {
+                auth.currentUser.first()?.takeIf { !it.isAnonymous }?.uid
+            },
+            clock = get(),
+        )
+    }
+    single {
+        RegistrarAceiteUC(
+            aceiteRepository = get(),
+            firestoreSync = get(),
+            registroConsent = get(),
+            authRepository = get(),
+            appVersao = BuildConfig.VERSION_NAME,
+            clock = get(),
+        )
+    }
+    single {
+        RegistrarConfirmacaoPrazoUC(
+            registroConsent = get(),
+            // Hash do texto do popup tal como exibido — é ele que diz, em cada
+            // confirmação, o que o advogado leu antes de clicar.
+            popupHash = TextoAviso.hash(androidContext(), AvisoConsentimento.PRAZO_CONFIRMAR),
+            appVersao = BuildConfig.VERSION_NAME,
+            clock = get(),
+        )
+    }
 
     single<CalendarSyncRepository> { CalendarSyncRepositoryImpl(androidContext(), get(), get(), get()) }
 
@@ -306,7 +364,7 @@ private val domainModule = module {
     }
     factory { ConfirmarPrazoUC(get(), get()) }
     factory { MarcarPrazoCumpridoUC(get()) }
-    factory { CadastrarPrazoManualUC(get(), get(), get(), get()) }
+    factory { CadastrarPrazoManualUC(get(), get(), get(), get(), get()) }
     factory { AdicionarProcessoUseCase(get()) }
     factory { ExcluirProcessoUseCase(get()) }
     factory { ExcluirContaUseCase(get(), get(), get()) }
@@ -330,7 +388,8 @@ private val presentationModule = module {
         )
     }
     viewModel { PublicacoesViewModel(get(), get(), get()) }
-    viewModel { PrazosViewModel(androidContext(), get(), get(), get(), get()) }
+    viewModel { PrazosViewModel(androidContext(), get(), get(), get(), get(), get(), get()) }
+    viewModel { PortaoAceiteViewModel(androidContext(), get(), get()) }
     viewModel { ProcessosViewModel(get(), get()) }
     viewModel { ClientesViewModel(get()) }
     viewModel { DetalheClienteViewModel(get()) }

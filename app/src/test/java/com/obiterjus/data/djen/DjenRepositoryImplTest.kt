@@ -247,6 +247,9 @@ class DjenRepositoryImplTest {
             texto: String,
             dataLimite: LocalDate,
             confianca: String,
+            inputHash: String?,
+            rulesetVersion: String?,
+            calendarVersion: Int?,
         ) = Unit
 
         override suspend fun getById(id: Long): PublicacaoEntity? =

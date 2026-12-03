@@ -19,6 +19,8 @@ import com.obiterjus.data.agenda.local.PrazoSugeridoDao
 import com.obiterjus.data.cliente.local.ClienteDao
 import com.obiterjus.data.cliente.local.ClienteEntity
 import com.obiterjus.data.cliente.local.ClienteProcessoEntity
+import com.obiterjus.data.consent.local.RegistroConsentPendenteDao
+import com.obiterjus.data.consent.local.RegistroConsentPendenteEntity
 import com.obiterjus.data.minuta.local.MinutaDao
 import com.obiterjus.data.minuta.local.MinutaEntity
 
@@ -33,8 +35,9 @@ import com.obiterjus.data.minuta.local.MinutaEntity
         ClienteEntity::class,
         ClienteProcessoEntity::class,
         MinutaEntity::class,
+        RegistroConsentPendenteEntity::class,
     ],
-    version = 16,
+    version = 17,
     exportSchema = true,
 )
 @TypeConverters(CnjTypeConverters::class)
@@ -47,4 +50,5 @@ abstract class ObiterDatabase : RoomDatabase() {
     abstract fun prazoSugeridoDao(): PrazoSugeridoDao
     abstract fun clienteDao(): ClienteDao
     abstract fun minutaDao(): MinutaDao
+    abstract fun registroConsentPendenteDao(): RegistroConsentPendenteDao
 }

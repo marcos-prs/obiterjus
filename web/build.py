@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Gera o conteúdo das páginas jurídicas do site ObiterJus.
+"""Gera o conteúdo das páginas jurídicas do site UbiJus.
 
 A fonte da verdade é o markdown versionado em `docs/juridico/`. Este script o
 converte e escreve `conteudo.ts` dentro do site Next.js, que é publicado no
-Firebase Hosting (obiterjus.web.app). Os dois nunca divergem porque a página do
-site não tem texto próprio: só renderiza o que sai daqui.
+Cloudflare Pages (projeto `ubijus`) desde 02/12/2026 — antes era o Firebase
+Hosting, em obiterjus.web.app. Os dois nunca divergem porque a página do site
+não tem texto próprio: só renderiza o que sai daqui.
 
 Uso:  python web/build.py [--site CAMINHO]
 """
@@ -29,8 +30,8 @@ PAGINAS = [
         'fonte': 'docs/juridico/politica-de-privacidade.md',
         'rota': 'privacidade',
         'componente': 'Privacidade',
-        'titulo': 'Política de Privacidade | ObiterJus',
-        'descricao': 'Como o ObiterJus trata dados pessoais: o que coleta, onde guarda, '
+        'titulo': 'Política de Privacidade | UbiJus',
+        'descricao': 'Como o UbiJus trata dados pessoais: o que coleta, onde guarda, '
                      'com quem compartilha e como exercer seus direitos.',
         'irmas': [('/termos', 'Termos de Uso'), ('/exclusao-de-conta', 'Excluir conta')],
     },
@@ -38,8 +39,8 @@ PAGINAS = [
         'fonte': 'docs/juridico/termos-de-uso.md',
         'rota': 'termos',
         'componente': 'Termos',
-        'titulo': 'Termos e Condições de Uso | ObiterJus',
-        'descricao': 'Condições de uso do aplicativo ObiterJus, ferramenta de apoio ao '
+        'titulo': 'Termos e Condições de Uso | UbiJus',
+        'descricao': 'Condições de uso do aplicativo UbiJus, ferramenta de apoio ao '
                      'trabalho do advogado.',
         'irmas': [('/privacidade', 'Política de Privacidade'), ('/exclusao-de-conta', 'Excluir conta')],
     },
@@ -56,6 +57,8 @@ import {{ HTML }} from "./conteudo";
 export const metadata: Metadata = {{
   title: {titulo},
   description: {descricao},
+  alternates: {{ canonical: "/{rota}" }},
+  openGraph: {{ url: "/{rota}" }},
 }};
 
 export default function {componente}() {{
@@ -151,6 +154,7 @@ def gerar(site):
         with io.open(os.path.join(destino_dir, 'page.tsx'), 'w',
                      encoding='utf-8', newline='\n') as fh:
             fh.write(MOLDE_PAGINA.format(
+                rota=pagina['rota'],
                 titulo=json.dumps(pagina['titulo'], ensure_ascii=False),
                 descricao=json.dumps(pagina['descricao'], ensure_ascii=False),
                 componente=pagina['componente'],
@@ -159,7 +163,8 @@ def gerar(site):
         print('gerado: src/app/%s/ (conteudo.ts %d KB + page.tsx)'
               % (pagina['rota'], len(corpo) // 1024))
 
-    print('\nAgora, no site:  npm run build  &&  firebase deploy --only hosting')
+    print('\nAgora, no site:  npm run build')
+    print('                 npx wrangler pages deploy out --project-name ubijus --branch main')
 
 
 if __name__ == '__main__':

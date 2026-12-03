@@ -1,5 +1,6 @@
 package com.obiterjus.presentation.detalhepublicacao
 
+import com.obiterjus.data.consent.LogConfirmacaoDeTeste
 import com.obiterjus.core.time.CalculadoraPrazos
 import com.obiterjus.data.publicacao.local.PublicacaoEntity
 import com.obiterjus.data.publicacao.local.PublicacaoDao
@@ -319,6 +320,7 @@ class DetalhePublicacaoViewModelTest {
                 prazoSugeridoDao = prazoSugeridoDao,
                 calendarSyncRepository = sync,
                 confirmarPrazoUC = ConfirmarPrazoUC(prazoSugeridoDao, sync),
+                registrarConfirmacaoPrazo = LogConfirmacaoDeTeste().uc,
             ),
             textos = TextosFake,
         )
@@ -345,6 +347,9 @@ class DetalhePublicacaoViewModelTest {
             texto: String,
             dataLimite: LocalDate,
             confianca: String,
+            inputHash: String?,
+            rulesetVersion: String?,
+            calendarVersion: Int?,
         ) = Unit
 
         override suspend fun upsert(publicacao: PublicacaoEntity) = Unit

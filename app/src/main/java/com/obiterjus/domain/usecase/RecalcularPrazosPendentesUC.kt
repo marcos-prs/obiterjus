@@ -86,6 +86,9 @@ class RecalcularPrazosPendentesUC(
                     texto = prazo.textoOriginal,
                     dataLimite = dataLimite,
                     confianca = prazo.confiancaCalculo.name,
+                    inputHash = prazo.versoes?.inputHash,
+                    rulesetVersion = prazo.versoes?.rulesetVersion,
+                    calendarVersion = prazo.versoes?.calendarVersion,
                 )
                 resolvidas += 1
             } catch (error: CancellationException) {

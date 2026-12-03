@@ -25,6 +25,7 @@ class CadastrarPrazoManualUC(
     private val prazoSugeridoDao: PrazoSugeridoDao,
     private val calendarSyncRepository: CalendarSyncRepository,
     private val confirmarPrazoUC: ConfirmarPrazoUC,
+    private val registrarConfirmacaoPrazo: RegistrarConfirmacaoPrazoUC,
 ) {
     suspend fun invoke(
         publicacaoId: Long,
@@ -60,20 +61,42 @@ class CadastrarPrazoManualUC(
                 ),
             )
 
-            confirmarPrazoUC.invoke(
+            val prazo = PublicacaoPrazo(
+                quantidade = quantidade,
+                unidade = UNIDADE_DIAS,
+                diasUteis = diasUteis,
+                textoOriginal = TEXTO_PRAZO_MANUAL,
+                dataLimiteEstimada = dataLimite,
+                confiancaCalculo = confianca,
+                // Prazo declarado pelo advogado: não há rastro de cálculo a
+                // registrar, e o log vai com as versões nulas. É o que, na
+                // auditoria, distingue a data que o motor produziu da que o
+                // usuário informou.
+                versoes = null,
+            )
+
+            val resultado = confirmarPrazoUC.invoke(
                 publicacaoId = publicacaoId,
-                prazo = PublicacaoPrazo(
-                    quantidade = quantidade,
-                    unidade = UNIDADE_DIAS,
-                    diasUteis = diasUteis,
-                    textoOriginal = TEXTO_PRAZO_MANUAL,
-                    dataLimiteEstimada = dataLimite,
-                    confiancaCalculo = confianca,
-                ),
+                prazo = prazo,
                 title = title,
                 description = description,
                 provedor = provedor,
             )
+
+            // Cadastrar manualmente também confirma o prazo na agenda, então
+            // também entra no log de confirmação — senão o prazo que o
+            // advogado declarou ficaria fora da prova de ciência justamente
+            // por ser o que ele mais controlou.
+            if (resultado.isSuccess) {
+                val entity = publicacaoDao.getById(publicacaoId)
+                registrarConfirmacaoPrazo(
+                    numeroProcesso = entity?.numeroProcesso,
+                    dataDisponibilizacao = entity?.dataDisponibilizacao,
+                    prazo = prazo,
+                )
+            }
+
+            resultado
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

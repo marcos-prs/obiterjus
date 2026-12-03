@@ -72,6 +72,8 @@ class CalculadoraPrazos(
             Log.w(TAG, "calcular-prazo estado inesperado: ${resposta.estado} (tribunal=$tribunalNorm)")
         }
 
+        val versoes = resposta.versoes()
+
         return when {
             resposta.estado == "CONFIAVEL" && resposta.dataVencimento != null -> {
                 val data = LocalDate.parse(resposta.dataVencimento)
@@ -80,12 +82,19 @@ class CalculadoraPrazos(
                 // nenhuma das duas se pode afirmar ao advogado.
                 val rebaixa = emMeses ||
                     semCalendarioJudicial(tribunalNorm, dataBase.year, data.year)
-                if (rebaixa) ResultadoCalculoPrazo.Incerto(data) else ResultadoCalculoPrazo.Confiavel(data)
+                if (rebaixa) {
+                    ResultadoCalculoPrazo.Incerto(data, versoes)
+                } else {
+                    ResultadoCalculoPrazo.Confiavel(data, versoes)
+                }
             }
 
             resposta.estado.startsWith("BLOQUEADO_") ->
                 // API conhece o tribunal mas há ambiguidade; sinaliza incerteza
-                ResultadoCalculoPrazo.Incerto(resposta.dataVencimento?.let { LocalDate.parse(it) })
+                ResultadoCalculoPrazo.Incerto(
+                    resposta.dataVencimento?.let { LocalDate.parse(it) },
+                    versoes,
+                )
 
             else -> ResultadoCalculoPrazo.Pendente
         }
@@ -137,6 +146,7 @@ class CalculadoraPrazos(
             quantidade = quantidade,
             diasUteis = resposta.unidade != "dias_corridos",
             dataVencimento = data,
+            versoes = resposta.versoes(),
         )
     }
 
@@ -250,4 +260,12 @@ data class PrazoRuleset(
     val quantidade: Int,
     val diasUteis: Boolean,
     val dataVencimento: LocalDate,
+    val versoes: VersoesCalculo? = null,
+)
+
+/** Extrai o rastro do cálculo da resposta da API; null quando ela não informa. */
+private fun RespostaPrazo.versoes(): VersoesCalculo? = VersoesCalculo.ouNulo(
+    inputHash = inputHash,
+    rulesetVersion = rulesetVersion,
+    calendarVersion = calendarVersion,
 )

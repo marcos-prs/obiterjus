@@ -1,7 +1,7 @@
 # Consent wall — avisos por tela e por ação
 
-**Versão 1.1** · Acompanha os [Termos de Uso](termos-de-uso.md) v1.0 e a
-[Política de Privacidade](politica-de-privacidade.md) v1.1
+**Versão 1.2** · Acompanha os [Termos de Uso](termos-de-uso.md) v1.1 e a
+[Política de Privacidade](politica-de-privacidade.md) v1.2
 
 Este documento define **o que o aplicativo exibe, onde, quando e como registra** a
 ciência do usuário. É a ponte entre o texto jurídico e a interface.
@@ -41,13 +41,14 @@ de prazos pode mudar sem forçar reaceite da tela de clientes.
 
 ```
 AceiteAviso
-├── chave           : String   // "prazos", "minuta.envio", "sync.nuvem"
+├── chave           : String   // "portao.geral", "prazos", "sync.nuvem"
 ├── versaoTexto     : Int      // versão daquele aviso específico
-├── versaoTermos    : String   // versão dos Termos vigente no aceite ("1.0")
+├── versaoTermos    : String   // versão dos Termos vigente no aceite ("1.1")
 ├── hashTexto       : String   // SHA-256 do texto exibido, normalizado
 ├── aceitoEm        : Instant
-├── uid             : String   // conta que aceitou
-└── origem          : String   // "portao" | "primeira_visita" | "acao"
+├── uid             : String   // conta que decidiu; vazio sem conta
+├── origem          : String   // "portao" | "primeira_visita" | "acao"
+└── decisao         : Enum     // "concordo" | "discordo"
 ```
 
 **Onde grava.** Localmente no DataStore (funciona offline e é o que governa a
@@ -55,6 +56,17 @@ interface) e, quando houver conta não anônima, replicado em
 `users/{uid}/aceites/{chave}` — **independentemente de a sincronização em nuvem estar
 ativa**, porque este registro é prova do dever de informação, não dado de acervo.
 Registrar isso na Política (Seção 8) já está feito.
+
+**A recusa também se grava** (v1.2). Sem `decisao`, "não há aceite" e "nunca abriu
+o aplicativo" ficam indistinguíveis — e é justamente a recusa registrada que prova
+que a ferramenta não foi habilitada para aquele usuário. Recusa e aceite seguem o
+mesmo caminho: DataStore, Firestore e API.
+
+**Três pontas, em ordem de importância.** O DataStore governa a interface e funciona
+sem rede e sem conta; o Firestore e a API são réplicas de prova e **nunca** podem
+habilitar nem desabilitar a ferramenta. A réplica na API é enfileirada no aparelho e
+drenada por worker (ver 3.1), de modo que falha de rede não perde registro nem
+prende o usuário no portão.
 
 **O hash é o ponto crítico.** Guardar só "aceitou a v2" não prova nada se o texto da
 v2 se perdeu. O hash do texto exibido, com o texto versionado em `res/values/`,
@@ -76,10 +88,10 @@ independentes.
 
 > ### Antes de começar
 >
-> O ObiterJus organiza publicações do DJEN, sugere prazos e rascunha textos. Ele
+> O UbiJus organiza publicações do DJEN, sugere prazos e rascunha textos. Ele
 > ajuda — mas erra. Marque cada item para confirmar que entendeu:
 >
-> - [ ] **Não é o sistema do tribunal.** O ObiterJus não substitui o Domicílio
+> - [ ] **Não é o sistema do tribunal.** O UbiJus não substitui o Domicílio
 >   Judicial Eletrônico, o PJe, o e-SAJ, o eproc nem a consulta aos autos.
 > - [ ] **Os prazos são sugestões.** A data exibida pode estar errada. Conferir na
 >   fonte oficial continua sendo meu dever.
@@ -95,7 +107,71 @@ independentes.
 > **[Não aceito]** **[Aceito e quero continuar]**
 
 *Recusar encerra o aplicativo com a mensagem: "Sem o aceite não é possível usar o
-ObiterJus. Você pode reabrir o aplicativo quando quiser."*
+UbiJus. Você pode reabrir o aplicativo quando quiser."*
+
+---
+
+## 3.1. Portão de prazos — texto vigente (nível A)
+
+**Quando:** primeira execução, antes de qualquer tela útil.
+**Chave:** `portao.geral` · **Versão do texto:** 1 · **Bloqueio:** rolagem completa
+até o fim · **Botões:** `[Discordo]` `[Concordo]`
+**Recurso:** `R.string.portao_geral_titulo` + `R.string.portao_geral_texto`
+**Termos:** Cláusula 8.8 · **Política:** itens 4.1, 6.5, 8 e 10.5
+
+Este é o portão implementado, com o texto escrito pelo titular do aplicativo. Ele
+é mais curto que o esboço do item 3 de propósito: um aviso que se lê inteiro prova
+mais do que cinco caixas que ninguém marca lendo.
+
+> ### Confira antes de confirmar
+>
+> O prazo exibido é uma sugestão calculada automaticamente pela ferramenta. Ele
+> serve de apoio e não substitui a sua conferência.
+>
+> O cálculo depende dos dados da publicação e do calendário cadastrado, que pode
+> não incluir feriados locais, suspensões de expediente, indisponibilidades de
+> sistema ou regras específicas do seu processo.
+>
+> Ao usar a ferramenta, você declara estar ciente de que ela pode cometer erros e
+> de que a contagem e o controle dos prazos continuam sendo sua responsabilidade
+> profissional.
+>
+> Clique em "Confirmar prazo" somente depois de conferir pessoalmente o termo
+> inicial, a forma de contagem e o termo final.
+>
+> **[Discordo]** **[Concordo]**
+
+**O que acontece em cada botão.**
+
+| Botão | Registro | Efeito |
+| --- | --- | --- |
+| **Concordo** | `decisao: "concordo"` nas três pontas | Libera o aplicativo |
+| **Discordo** | `decisao: "discordo"` nas três pontas | **Não habilita nada.** Tela explicando, com "Rever o aviso" e "Sair do aplicativo" |
+
+A recusa não encerra o aplicativo à força: ela leva a uma tela que diz o que
+aconteceu e devolve a escolha. Encerrar sem explicar pareceria defeito, e a
+ciência que se quer provar é a de quem entendeu o que recusou.
+
+**O portão precede a composição do aplicativo.** `PortaoAceite` envolve a criação
+dos ViewModels, não apenas a tela: um ViewModel criado já começa a carregar acervo
+e prazos, e carregar prazo para quem recusou seria exibir o que se disse que não
+seria exibido.
+
+**Hash.** SHA-256 de `titulo + "\n\n" + corpo`, normalizado por `HashTexto`
+(linhas aparadas, espaços colapsados, linhas vazias descartadas), composto por
+`TextoAviso` — um lugar só, para que o hash registrado seja sempre o do texto
+exibido.
+
+**Peças.** `core/consent/AvisoConsentimento.kt` (chave, versão, recursos),
+`core/consent/DataStoreAceiteRepository.kt`, `data/consent/AceiteFirestoreSync.kt`,
+`data/consent/RegistroConsentRepository.kt` (fila da API),
+`data/consent/worker/RegistroConsentWorker.kt`,
+`domain/usecase/RegistrarAceiteUC.kt`,
+`presentation/consent/PortaoAceiteScreen.kt`.
+
+**Sem conta.** O aplicativo não tem gate de login de propósito. Sem conta, a
+decisão é gravada apenas no DataStore e `RegistrarAceiteUC.replicarPendentes()`
+alcança as outras duas pontas quando a conta aparece.
 
 ---
 
@@ -268,7 +344,7 @@ justificado aqui*
 >
 > Ao cadastrar cliente, parte ou representante, você trata dados pessoais de alguém
 > que não é usuário deste aplicativo. Nessa relação **você é o controlador** e o
-> ObiterJus é o operador: ele guarda e processa conforme as suas escolhas.
+> UbiJus é o operador: ele guarda e processa conforme as suas escolhas.
 >
 > A qualificação por extenso é montada mecanicamente com os campos preenchidos e
 > **omite em silêncio** o que estiver em branco. Releia antes de colar numa peça.
@@ -320,7 +396,7 @@ Opt-in no mesmo Perfil, **desligado de origem**. O texto do próprio toggle é o
 não há modal, porque a decisão é tomada ali e não há como o usuário ligá-la sem ler o
 que está escrito abaixo do rótulo:
 
-> Autoriza o ObiterJus a consultar o Diário pela sua OAB no servidor, para só acordar o
+> Autoriza o UbiJus a consultar o Diário pela sua OAB no servidor, para só acordar o
 > aparelho quando houver algo novo. O servidor passa a guardar sua OAB e seu nome, e a
 > saber em que dias você tem publicação; na consulta ele lê o mesmo que o Diário mostra
 > a qualquer pesquisa, e não guarda nenhuma publicação. Desligado, o aparelho é acordado
@@ -362,8 +438,12 @@ confiança sobre um prazo.
 
 ### 5.1. Confirmar prazo
 
-**Chave:** `acao.prazo.confirmar` · Marcação obrigatória · Dispensável após 3 usos,
-com faixa mantida no diálogo
+**Chave:** `acao.prazo.confirmar` · **Versão do texto:** 1 · Marcação obrigatória ·
+**Sempre exibido** (v1.2: deixou de ser dispensável após 3 usos — é este clique que
+alimenta o log de confirmação, e um clique dispensado não registraria nada)
+**Recurso:** `R.string.prazo_confirmar_aviso_titulo` +
+`R.string.prazo_confirmar_aviso_texto` + `R.string.prazo_confirmar_aviso_declaracao`
+**Termos:** Cláusula 8.9 · **Política:** itens 4.1, 4.3.1, 6.5, 8 e 10.5
 
 > **Confirmar este prazo na agenda**
 >
@@ -379,6 +459,28 @@ com faixa mantida no diálogo
 > - [ ] Confirmo que verifiquei esta data na fonte oficial.
 >
 > **[Cancelar]** **[Confirmar prazo]**
+
+**O clique alimenta o log de confirmação.** Cada "Confirmar prazo" gera um
+`POST /v1/confirmacoes` na API CalendárioForense com: a conta, o momento do clique,
+a versão e o hash deste texto, a versão dos Termos, a data de disponibilização, o
+prazo e o vencimento, e as versões do motor e do calendário que produziram a data
+(`input_hash`, `ruleset_version`, `calendar_version` — nulas no prazo cadastrado à
+mão, que não passou pela API).
+
+A data e o estado de confiança ficam **fora do hash**: variam a cada prazo, e o que
+o registro precisa fixar é o aviso, não o dado.
+
+**O número do processo vai no corpo e não é gravado.** Serve só para o servidor
+gerar o HMAC com chave secreta; a API não o grava nem o registra em log, e o app não
+guarda o HMAC devolvido — guardá-lo criaria no aparelho um identificador que
+ninguém pediu.
+
+**O clique nunca falha por causa da rede.** O prazo é confirmado na hora,
+localmente; o registro entra na fila `registros_consent_pendentes` e é drenado pelo
+`RegistroConsentWorker`, com backoff, até ser aceito. Nenhuma falha de envio desfaz
+a confirmação.
+
+**Guarda:** 2 anos por confirmação, com expurgo agendado no servidor.
 
 ---
 
@@ -474,7 +576,7 @@ com faixa mantida no diálogo
 > texto — sujeito à mesma falibilidade da detecção automática.
 >
 > Depois de compartilhado, o conteúdo está no aplicativo de destino e fora do controle
-> do ObiterJus.
+> do UbiJus.
 >
 > - [ ] Confirmo que posso compartilhar este conteúdo com o destinatário escolhido.
 >
@@ -556,6 +658,7 @@ Pontos de atenção na implementação:
 
 | Chave | Cláusula dos Termos | Seção da Política |
 | --- | --- | --- |
+| `portao.geral` | 8.8 e Declaração de ciência, itens 6 e 7 | 4.1, 6.5, 8, 10.5 |
 | `termos.geral` | 2, 6, 8, 9, 12, 21 e Declaração de ciência | 1 |
 | `inicio` | 7, 9 | — |
 | `publicacoes` | 5, 6, 7 | 4.2, 7 |
@@ -568,7 +671,7 @@ Pontos de atenção na implementação:
 | `minuta` | 12 | 4.2, 7, 12 |
 | `perfil` | 3.2, 7.7, 10.3 | 4.1 |
 | `auditoria` | 7.7, 9 | 4.1 |
-| `acao.prazo.confirmar` | 8, 11 | — |
+| `acao.prazo.confirmar` | 8.9, 11 | 4.1, 4.3.1, 6.5, 8, 10.5 |
 | `acao.prazo.manual` | 8.7 | — |
 | `acao.minuta.envio` | 12.2, 12.3, 12.7 | 5, 7 |
 | `acao.sync.nuvem` | 14 | 5, 6.2, 7 |
@@ -583,4 +686,5 @@ Pontos de atenção na implementação:
 | Versão | Data | Alterações |
 | --- | --- | --- |
 | 1.0 | `[DD/MM/AAAA]` | Texto inicial. |
+| 1.2 | 02/12/2026 | Acrescenta o item 3.1 — o portão de prazos implementado, chave `portao.geral` v1, com o texto vigente e os dois botões —, acrescenta `decisao` ao modelo do aceite (a recusa também se grava) e reescreve o item 5.1, que deixa de ser dispensável e passa a alimentar o log de confirmação por prazo. Acompanha os Termos v1.1 (Cláusulas 8.8 e 8.9) e a Política v1.2 (itens 6.5, 8.2 e 10.5). |
 | 1.1 | 19/11/2026 | Acrescenta o item 4.10.1 — pré-checagem no servidor, opt-in no Perfil —, acompanhando a Política de Privacidade v1.1. |

@@ -3,6 +3,7 @@ package com.obiterjus
 import android.app.Application
 import com.obiterjus.core.worker.DjenSyncScheduler
 import com.obiterjus.core.worker.PrazosWorkerScheduler
+import com.obiterjus.data.consent.worker.RegistroConsentWorker
 import com.obiterjus.data.djen.CertidaoDjenRepositoryImpl
 import com.obiterjus.data.push.PushRegistroRepository
 import com.obiterjus.data.settings.PerfilPreferencesRepository
@@ -49,6 +50,13 @@ class ObiterJusApplication : Application() {
 
         // Verificação diária de prazos (uma vez por dia, sem rede)
         PrazosWorkerScheduler.schedulePeriodic(this)
+
+        // Fila do registro de ciência: aceite ou confirmação de prazo que não
+        // chegou à API fica no aparelho e é drenada aqui, a cada abertura, além
+        // do reenvio com backoff que o próprio worker pede. O clique do
+        // advogado já valeu localmente — isto é só a réplica alcançando o
+        // servidor.
+        RegistroConsentWorker.agendar(this)
 
         // Certidão é peça processual em claro no cache; expira em 24h.
         applicationScope.launch(Dispatchers.IO) {

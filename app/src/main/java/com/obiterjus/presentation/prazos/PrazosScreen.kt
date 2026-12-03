@@ -754,6 +754,10 @@ private fun DialogConfirmarPrazo(
     var provedorSelecionado by rememberSaveable(prazo.item.publicacao.id) {
         mutableStateOf(ProvedorCalendario.GOOGLE)
     }
+    // Sem pré-marcação (art. 8º, § 4º, da LGPD; consent-wall 7.4). É este
+    // clique que o POST /v1/confirmacoes registra: a declaração de que o
+    // advogado conferiu ESTE prazo na fonte oficial antes de confirmar.
+    var conferiu by rememberSaveable(prazo.item.publicacao.id) { mutableStateOf(false) }
     // Ver nota em CadastrarPrazoBottomSheet: Outlook não tem autorização
     // implementada e falhava em silêncio.
     val provedores = listOf(
@@ -764,7 +768,7 @@ private fun DialogConfirmarPrazo(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(text = stringResource(R.string.prazos_confirmar_dialog_title))
+            Text(text = stringResource(R.string.prazo_confirmar_aviso_titulo))
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(ObiterTheme.dimens.space2)) {
@@ -791,6 +795,29 @@ private fun DialogConfirmarPrazo(
                     Spacer(modifier = Modifier.width(ObiterTheme.dimens.space1))
                     Text(text = stringResource(R.string.prazos_ver_ato))
                 }
+                // Texto versionado: o hash do que está aqui vai em cada
+                // confirmação registrada. Ver AvisoConsentimento.PRAZO_CONFIRMAR.
+                Text(
+                    text = stringResource(R.string.prazo_confirmar_aviso_texto),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { conferiu = !conferiu }
+                        .padding(vertical = ObiterTheme.dimens.space1),
+                ) {
+                    Checkbox(
+                        checked = conferiu,
+                        onCheckedChange = { conferiu = it },
+                    )
+                    Spacer(modifier = Modifier.width(ObiterTheme.dimens.space2))
+                    Text(
+                        text = stringResource(R.string.prazo_confirmar_aviso_declaracao),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
                 provedores.forEach { (provedor, rotulo) ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -812,6 +839,7 @@ private fun DialogConfirmarPrazo(
         confirmButton = {
             TextButton(
                 onClick = { onConfirmar(provedorSelecionado) },
+                enabled = conferiu,
             ) {
                 Text(text = stringResource(R.string.prazos_confirmar_acao))
             }

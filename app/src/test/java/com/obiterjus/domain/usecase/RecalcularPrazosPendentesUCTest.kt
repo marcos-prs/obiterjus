@@ -182,6 +182,9 @@ class RecalcularPrazosPendentesUCTest {
             texto: String,
             dataLimite: LocalDate,
             confianca: String,
+            inputHash: String?,
+            rulesetVersion: String?,
+            calendarVersion: Int?,
         ) {
             if (id == falharNaPublicacao) error("falha simulada de escrita")
             atualizacoes += Atualizacao(id, quantidade, dataLimite, confianca)

@@ -1,5 +1,6 @@
 package com.obiterjus.domain.model
 
+import com.obiterjus.core.time.VersoesCalculo
 import com.obiterjus.core.time.ResultadoCalculoPrazo
 import java.time.Instant
 import java.time.LocalDate
@@ -54,4 +55,10 @@ data class PublicacaoPrazo(
     val provedorCalendario: String? = null,
     val confiancaCalculo: ConfiancaCalculo = ConfiancaCalculo.PENDENTE,
     val isCumprido: Boolean = false,
+    /**
+     * Rastro do cálculo na API CalendárioForense, para o log de confirmação.
+     * Null quando o prazo não passou pela API — cadastro manual, ou cálculo
+     * ainda pendente.
+     */
+    val versoes: VersoesCalculo? = null,
 )
